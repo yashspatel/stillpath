@@ -1,6 +1,6 @@
-import sys
 import re
 import subprocess
+import sys
 from fractions import Fraction
 
 import numpy as np

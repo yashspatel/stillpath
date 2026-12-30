@@ -26,7 +26,8 @@ dependencies = [
     "opencv-python-headless>=4.8",
     "imageio-ffmpeg>=0.6",
     "psutil>=5.9",
-    "fastapi>=0.110",
+    "fastapi>=0.115.2",
+    "starlette>=0.40",  # serves parts of a file, which seeking in a video needs
     "uvicorn>=0.27",
 ]
 
@@ -34,7 +35,7 @@ dependencies = [
 Homepage = "https://github.com/yashspatel/video-stabilizer"
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "pytest-xdist>=3", "httpx>=0.27"]
+dev = ["pytest>=7", "pytest-xdist>=3", "httpx>=0.27.2"]
 
 [project.scripts]
 video-stabilizer = "video_stabilizer.cli:main"
