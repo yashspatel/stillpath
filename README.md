@@ -13,7 +13,7 @@ make, such as pans, tilts and walking around a subject.
 
 ## Install
 
-You need Python 3.10 or newer, and git. FFmpeg is installed for you if you do not have it.
+You need Python 3.10 or newer, and git. FFmpeg comes with it.
 
 ```
 git clone https://github.com/yashspatel/video-stabilizer

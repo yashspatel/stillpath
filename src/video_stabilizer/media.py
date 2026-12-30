@@ -15,6 +15,7 @@ import threading
 from collections import deque
 from dataclasses import dataclass, field
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterator
 
@@ -38,10 +39,22 @@ class EncodeError(MediaError):
     """The encoder failed; another encoder may still work."""
 
 
+def _ffmpeg_suits(exe: str) -> bool:
+    """Versions before 5.1 lack an option we need, and some builds have no H.264 encoder."""
+    try:
+        return subprocess.run(
+            [exe, "-v", "error", "-nostdin", "-f", "lavfi", "-i", "color=size=64x64:duration=0.1",
+             "-fps_mode", "passthrough", "-c:v", "libx264", "-f", "null", "-"],
+            capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+@lru_cache(maxsize=1)
 def ffmpeg_exe() -> str:
-    """Prefer an FFmpeg already on the system, else the one installed by pip."""
+    """Prefer an FFmpeg already on the system if it can do the job, else the one from pip."""
     found = shutil.which("ffmpeg")
-    if found:
+    if found and _ffmpeg_suits(found):
         return found
     import imageio_ffmpeg
     return imageio_ffmpeg.get_ffmpeg_exe()

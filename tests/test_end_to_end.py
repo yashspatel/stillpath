@@ -1,3 +1,4 @@
+import sys
 import re
 import subprocess
 from fractions import Fraction
@@ -145,3 +146,13 @@ def test_clear_errors(shaky_clip, tmp_path, capsys):
                                        ("yuv420p10le", True), ("p010le", True)])
 def test_bit_depth_detection(name, high):
     assert media.VideoInfo(None, 64, 64, Fraction(1), name).high_bit_depth is high
+
+
+def test_unsuitable_system_ffmpeg_is_not_used(monkeypatch):
+    # An old FFmpeg rejects "-fps_mode"; Python rejects it just the same.
+    monkeypatch.setattr(media.shutil, "which", lambda name: sys.executable)
+    media.ffmpeg_exe.cache_clear()
+    try:
+        assert media.ffmpeg_exe() != sys.executable
+    finally:
+        media.ffmpeg_exe.cache_clear()
