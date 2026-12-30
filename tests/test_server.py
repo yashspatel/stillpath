@@ -144,3 +144,11 @@ def test_videos_left_by_a_killed_server_are_removed(tmp_path):
     (reused / "owner.json").write_text(json.dumps([os.getpid(), 1.0]))  # number used again
     _remove_abandoned(tmp_path)
     assert sorted(p.name[-1] for p in tmp_path.iterdir()) == ["a", "d"]
+
+
+def test_browser_tab_has_an_icon(client):
+    page = client.get("/").text
+    for file, kind in (("favicon.ico", "icon"), ("icon.svg", "svg"), ("apple-touch-icon.png", "png")):
+        assert f'href="{file}"' in page
+        r = client.get(f"/{file}")
+        assert r.status_code == 200 and kind in r.headers["content-type"]
