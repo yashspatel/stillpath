@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 
-from video_stabilizer.media import ffmpeg_exe
+from stillpath.media import ffmpeg_exe
 
 W, H, FPS = 1280, 720, 30
 MARGIN = 160

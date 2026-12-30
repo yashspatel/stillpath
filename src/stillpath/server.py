@@ -30,7 +30,7 @@ from . import __version__, media, metrics, motion, path, pipeline
 
 WEB = Path(__file__).parent / "web"
 CHART_POINTS = 1500
-PREFIX, OWNER = "video-stabilizer-", "owner.json"  # temporary folders
+PREFIX, OWNER = "stillpath-", "owner.json"  # temporary folders
 # Typical rendering time divided by analysis time, for estimates before rendering starts.
 _RENDER_SHARE = {"fast": 1.7, "balanced": 1.3, "quality": 2.0}
 
@@ -245,7 +245,7 @@ def _preview(video: Video, file: Path) -> Path:
 
 
 def create_app(folder: Path) -> FastAPI:
-    app = FastAPI(title="Video Stabilizer", version=__version__, docs_url=None, redoc_url=None,
+    app = FastAPI(title="Stillpath", version=__version__, docs_url=None, redoc_url=None,
                   openapi_url=None)
     videos: dict[str, Video] = {}
     jobs = Jobs()
@@ -257,7 +257,7 @@ def create_app(folder: Path) -> FastAPI:
         if host not in ("127.0.0.1", "localhost", "::1"):
             return JSONResponse({"detail": "This server is only for this computer"}, 403)
         # Browsers do not let another site send this header without asking us first.
-        if request.method not in ("GET", "HEAD") and "x-video-stabilizer" not in request.headers:
+        if request.method not in ("GET", "HEAD") and "x-stillpath" not in request.headers:
             return JSONResponse({"detail": "Request did not come from the interface"}, 403)
         response = await call_next(request)
         response.headers["Content-Security-Policy"] = (
@@ -396,7 +396,7 @@ def serve(port: int = 8765, open_browser: bool = True) -> int:
     _remove_abandoned(Path(tempfile.gettempdir()))
     with tempfile.TemporaryDirectory(prefix=PREFIX, ignore_cleanup_errors=True) as d:
         _claim(Path(d))
-        print(f"Video Stabilizer is running at {url}\nPress Ctrl+C to stop.", flush=True)
+        print(f"Stillpath is running at {url}\nPress Ctrl+C to stop.", flush=True)
         if open_browser:
             threading.Timer(0.8, webbrowser.open, [url]).start()
         uvicorn.run(create_app(Path(d)), host="127.0.0.1", port=port, log_level="warning")

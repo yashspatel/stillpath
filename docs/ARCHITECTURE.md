@@ -29,9 +29,9 @@ contributed later: the standard OpenCV package from PyPI does not include CUDA.
 
 ```
 git clone <repository>
-cd video-stabilizer
+cd stillpath
 pip install .
-video-stabilizer
+stillpath
 ```
 
 The last command opens the interface in the browser. It listens on this machine only. An

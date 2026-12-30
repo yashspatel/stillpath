@@ -3,8 +3,8 @@ import json
 import numpy as np
 import pytest
 
-from video_stabilizer import metrics, motion
-from video_stabilizer.cli import main
+from stillpath import metrics, motion
+from stillpath.cli import main
 
 
 def test_high_pass_separates_shake_from_slow_movement():

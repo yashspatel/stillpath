@@ -29,7 +29,7 @@ def _number(low: float, high: float, kind=float):
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="video-stabilizer", description="Remove camera shake from a video. Works offline.")
+        prog="stillpath", description="Remove camera shake from a video. Works offline.")
     p.add_argument("input", type=Path, nargs="?",
                    help="video to stabilize; leave it out to open the web interface")
     p.add_argument("--port", type=_number(0, 65535, int), default=8765,

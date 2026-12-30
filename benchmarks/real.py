@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from video_stabilizer import local, media, metrics, motion, path, warp
+from stillpath import local, media, metrics, motion, path, warp
 
 
 FRAMES = 200  # from the start of each clip

@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from conftest import render, run_ffmpeg, shaky_pose, write_clip
 
-from video_stabilizer import media, motion
-from video_stabilizer.cli import main
-from video_stabilizer.pipeline import stabilize
+from stillpath import media, motion
+from stillpath.cli import main
+from stillpath.pipeline import stabilize
 
 FAST = dict(preset="ultrafast")
 

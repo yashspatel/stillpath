@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Stabilizer: steady video, made on your own computer</title>
-<meta name="description" content="A free, open source program that removes camera shake from your videos. It works offline, uses no AI, and keeps the movements you meant to make.">
-<meta property="og:title" content="Video Stabilizer">
+<title>Stillpath: an offline video stabilizer</title>
+<meta name="description" content="Stillpath is a free, open source video stabilizer. It removes camera shake from your videos, works offline, uses no AI, and keeps the movements you meant to make.">
+<meta property="og:title" content="Stillpath: an offline video stabilizer">
 <meta property="og:description" content="Removes camera shake from your videos, on your own computer. Free, offline, no AI.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yashspatel.github.io/video-stabilizer/">
-<meta property="og:image" content="https://yashspatel.github.io/video-stabilizer/site/social.png">
+<meta property="og:url" content="https://yashspatel.github.io/stillpath/">
+<meta property="og:image" content="https://yashspatel.github.io/stillpath/site/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0f">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,12 +20,12 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#top"><img src="site/icon.svg" alt="" width="34" height="34">Video Stabilizer</a>
+  <a class="brand" href="#top"><img src="site/icon.svg" alt="" width="34" height="34">Stillpath</a>
   <nav>
     <a href="#why">Why</a>
     <a href="#results">Results</a>
     <a href="#install">Install</a>
-    <a class="pill" href="https://github.com/yashspatel/video-stabilizer">GitHub</a>
+    <a class="pill" href="https://github.com/yashspatel/stillpath">GitHub</a>
   </nav>
 </header>
 
@@ -33,7 +33,7 @@
   <section class="hero">
     <h1>Take the shake out of your video</h1>
     <div class="pitch">
-      <p>A free program that steadies handheld footage on your own computer and keeps the movements you meant to make.</p>
+      <p>Stillpath is a free program that steadies handheld footage on your own computer and keeps the movements you meant to make.</p>
       <p class="actions"><a class="pill primary" href="#install">Install it</a></p>
     </div>
   </section>
@@ -101,7 +101,7 @@
       <li><strong>Plan.</strong> It finds the smoothest camera path that stays near the real one and inside your crop limit. That is one equation with one best answer, solved for the whole clip.</li>
       <li><strong>Draw.</strong> Each frame is moved onto that path once, so detail is kept. Sound, length, resolution and frame rate stay as they were.</li>
     </ol>
-    <p><a href="https://github.com/yashspatel/video-stabilizer/blob/main/docs/MATHS.md">Every formula, explained</a></p>
+    <p><a href="https://github.com/yashspatel/stillpath/blob/main/docs/MATHS.md">Every formula, explained</a></p>
   </section>
 
   <section class="app">
@@ -116,7 +116,7 @@
       <p>Ten handheld clips from a public research set, tracked again after stabilizing. Bars show the shake that is left, in pixels at 1080p.</p>
       <p class="legend"><span><i class="key before"></i>As filmed</span><span><i class="key after"></i>Stabilized</span></p>
       <p>Over the eight walking clips, 76% of the shake is gone. <strong>Running is harder:</strong> the camera swings further than the default 20% crop can hide. Allow 30% and most of it goes too.</p>
-      <p><a href="https://github.com/yashspatel/video-stabilizer/blob/main/docs/EVALUATION.md">All figures, including where it loses</a></p>
+      <p><a href="https://github.com/yashspatel/stillpath/blob/main/docs/EVALUATION.md">All figures, including where it loses</a></p>
     </div>
     <table id="bars">
       <caption class="sr">Shake as filmed, then stabilized, in pixels</caption>
@@ -141,22 +141,22 @@
       <button type="button" data-os="windows" aria-pressed="true">Windows</button>
       <button type="button" data-os="unix" aria-pressed="false">macOS and Linux</button>
     </div>
-    <div class="code" data-for="windows"><pre><code>git clone https://github.com/yashspatel/video-stabilizer
-cd video-stabilizer
+    <div class="code" data-for="windows"><pre><code>git clone https://github.com/yashspatel/stillpath
+cd stillpath
 python -m venv .venv
 .venv\Scripts\python -m pip install .
-.venv\Scripts\video-stabilizer</code></pre><button class="pill copy" type="button">Copy</button></div>
-    <div class="code" data-for="unix"><pre><code>git clone https://github.com/yashspatel/video-stabilizer
-cd video-stabilizer
+.venv\Scripts\stillpath</code></pre><button class="pill copy" type="button">Copy</button></div>
+    <div class="code" data-for="unix"><pre><code>git clone https://github.com/yashspatel/stillpath
+cd stillpath
 python3 -m venv .venv
 .venv/bin/python -m pip install .
-.venv/bin/video-stabilizer</code></pre><button class="pill copy" type="button">Copy</button></div>
+.venv/bin/stillpath</code></pre><button class="pill copy" type="button">Copy</button></div>
     <p>The last line opens the interface. To start it again later, run only that line from the same folder.</p>
   </section>
 </main>
 
 <footer>
-  <p>Made by <a href="https://github.com/yashspatel">Yash Patel</a>. Free to use and change under the <a href="https://github.com/yashspatel/video-stabilizer/blob/main/LICENSE">MIT licence</a>.</p>
+  <p>Made by <a href="https://github.com/yashspatel">Yash Patel</a>. Free to use and change under the <a href="https://github.com/yashspatel/stillpath/blob/main/LICENSE">MIT licence</a>.</p>
 </footer>
 <script src="site/page.js"></script>
 </body>

@@ -134,7 +134,7 @@ The percentage is the crop limit; 20% is the default.
 # Measuring your own video
 
 ```
-video-stabilizer input.mp4 --report report.json
+stillpath input.mp4 --report report.json
 ```
 
 This re-tracks the source and the output and reports shake, acceleration, jerk, residual

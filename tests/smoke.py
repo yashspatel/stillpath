@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> None:
-    command = shutil.which("video-stabilizer", path=sysconfig.get_path("scripts"))
-    assert command, "the video-stabilizer command was not installed"
+    command = shutil.which("stillpath", path=sysconfig.get_path("scripts"))
+    assert command, "the stillpath command was not installed"
     with tempfile.TemporaryDirectory() as folder:
         clip = Path(folder) / "demo clip.mp4"
         subprocess.run([sys.executable, str(ROOT / "benchmarks" / "demo.py"), str(clip), "2"],
@@ -39,7 +39,7 @@ def main() -> None:
                     time.sleep(0.2)
             else:
                 raise AssertionError("the web interface did not start")
-            assert b"Video Stabilizer" in page
+            assert b"Stillpath" in page
             for file in re.findall(rb'(?:href|src)="([\w.]+)"', page):
                 urllib.request.urlopen(f"{url}/{file.decode()}", timeout=5).read()
         finally:

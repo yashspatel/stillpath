@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from conftest import make_scene
 
-from video_stabilizer import local, metrics, motion, path
-from video_stabilizer.pipeline import stabilize
-from video_stabilizer.warp import split, warp, warp_mesh
+from stillpath import local, metrics, motion, path
+from stillpath.pipeline import stabilize
+from stillpath.warp import split, warp, warp_mesh
 
 W, H, FPS, N = 960, 540, 30, 120
 R = motion.half_diagonal(W, H)
@@ -116,7 +116,7 @@ def test_border_is_respected():
     # Follow the picture edge back to the source through both corrections.
     x, y = np.meshgrid(np.linspace(0, W - 1, 60), np.linspace(0, H - 1, 60))
     out = np.stack([x.ravel(), y.ravel(), np.ones(x.size)])
-    from video_stabilizer.warp import _sample_mesh
+    from stillpath.warp import _sample_mesh
     for t in range(N):
         s = np.linalg.solve(path.output_matrix(p.corrections[t], p.zoom, W, H), out)[:2]
         s = s - _sample_mesh(e[t] * R, *s, W, H).T

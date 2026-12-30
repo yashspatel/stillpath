@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from conftest import shaky_pose
 
-from video_stabilizer import motion, path
+from stillpath import motion, path
 
 W, H = 1920, 1080
 

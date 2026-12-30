@@ -5,8 +5,8 @@ import cv2
 import numpy as np
 import pytest
 
-from video_stabilizer.media import ffmpeg_exe
-from video_stabilizer.motion import to_matrix
+from stillpath.media import ffmpeg_exe
+from stillpath.motion import to_matrix
 
 
 def make_scene(seed=0, size=1400):

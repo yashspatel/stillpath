@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="src/video_stabilizer/web/icon.svg" width="72" alt="">
+<img src="src/stillpath/web/icon.svg" width="72" alt="">
 
-# Video Stabilizer
+# Stillpath
 
-**Take the shake out of your videos, on your own computer.**<br>
-Free, offline, and no AI. It keeps the movements you meant to make.
+**An offline video stabilizer. It takes the shake out of your videos, on your own computer.**<br>
+Free, and no AI. It keeps the movements you meant to make.
 
-[![tests](https://github.com/yashspatel/video-stabilizer/actions/workflows/tests.yml/badge.svg)](https://github.com/yashspatel/video-stabilizer/actions/workflows/tests.yml)
+[![tests](https://github.com/yashspatel/stillpath/actions/workflows/tests.yml/badge.svg)](https://github.com/yashspatel/stillpath/actions/workflows/tests.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ff7d4d)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-ff7d4d)](LICENSE)
 
-[**Try the before/after on the project page**](https://yashspatel.github.io/video-stabilizer/) ·
+[**Try the before/after on the project page**](https://yashspatel.github.io/stillpath/) ·
 [Install](#install) · [Results](#results) · [The maths](docs/MATHS.md)
 
 </div>
@@ -46,21 +46,21 @@ You need [Python 3.10 or newer](https://www.python.org/downloads/) and
 **Windows** (PowerShell)
 
 ```powershell
-git clone https://github.com/yashspatel/video-stabilizer
-cd video-stabilizer
+git clone https://github.com/yashspatel/stillpath
+cd stillpath
 python -m venv .venv
 .venv\Scripts\python -m pip install .
-.venv\Scripts\video-stabilizer
+.venv\Scripts\stillpath
 ```
 
 **macOS and Linux**
 
 ```sh
-git clone https://github.com/yashspatel/video-stabilizer
-cd video-stabilizer
+git clone https://github.com/yashspatel/stillpath
+cd stillpath
 python3 -m venv .venv
 .venv/bin/python -m pip install .
-.venv/bin/video-stabilizer
+.venv/bin/stillpath
 ```
 
 The last line opens the interface in your browser. To start it again later, run only that line from
@@ -93,9 +93,9 @@ your own computer, and only your computer can open it.
 ### Command line
 
 ```sh
-video-stabilizer walk.mp4                       # writes walk_stabilized.mp4 beside it
-video-stabilizer walk.mp4 -o steady.mp4 --mode quality --strength 70 --max-crop 25
-video-stabilizer walk.mp4 --report report.json  # also measures how steady the result is
+stillpath walk.mp4                       # writes walk_stabilized.mp4 beside it
+stillpath walk.mp4 -o steady.mp4 --mode quality --strength 70 --max-crop 25
+stillpath walk.mp4 --report report.json  # also measures how steady the result is
 ```
 
 The command is in `.venv/bin` (`.venv\Scripts` on Windows). `--help` lists every option. It reads
@@ -150,7 +150,7 @@ python -m pytest -n auto
 ```
 
 Reports from NVIDIA, AMD and Apple computers are especially welcome, and so are clips it handles badly:
-[open an issue](https://github.com/yashspatel/video-stabilizer/issues).
+[open an issue](https://github.com/yashspatel/stillpath/issues).
 
 ## Licence
 

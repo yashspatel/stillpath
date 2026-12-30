@@ -6,10 +6,10 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from video_stabilizer import media
-from video_stabilizer.server import _claim, _remove_abandoned, create_app
+from stillpath import media
+from stillpath.server import _claim, _remove_abandoned, create_app
 
-HEAD = {"X-Video-Stabilizer": "1"}
+HEAD = {"X-Stillpath": "1"}
 
 
 @pytest.fixture
@@ -87,7 +87,7 @@ def test_new_strength_reuses_the_motion_data(client, shaky_clip):
 def test_cancel_keeps_the_previous_result(client, shaky_clip, monkeypatch):
     url, _ = add(client, shaky_clip)
     run(client, url)
-    from video_stabilizer import warp
+    from stillpath import warp
     real = warp.Warper.__call__
     monkeypatch.setattr(warp.Warper, "__call__",
                         lambda *a: (time.sleep(0.05), real(*a))[1])
@@ -138,7 +138,7 @@ def test_videos_left_by_a_killed_server_are_removed(tmp_path):
         (f / "source.mp4").write_bytes(b"x")
         return f
     running, dead, reused, strange = map(folder, (
-        "video-stabilizer-a", "video-stabilizer-b", "video-stabilizer-c", "video-stabilizer-d"))
+        "stillpath-a", "stillpath-b", "stillpath-c", "stillpath-d"))
     _claim(running)
     (dead / "owner.json").write_text(json.dumps([2 ** 30, 0]))
     (reused / "owner.json").write_text(json.dumps([os.getpid(), 1.0]))  # number used again

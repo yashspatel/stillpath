@@ -1,7 +1,7 @@
 import numpy as np
 from conftest import make_scene, render, shaky_pose
 
-from video_stabilizer import motion
+from stillpath import motion
 
 W, H = 640, 360
 CORNERS = np.array([[0, 0, 1], [W, 0, 1], [0, H, 1], [W, H, 1]], float).T

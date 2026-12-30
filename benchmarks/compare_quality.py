@@ -17,7 +17,7 @@ import numpy as np
 import scenes3d
 from scenarios import FPS
 from scenes3d import H, W
-from video_stabilizer import local, metrics, motion, path, warp
+from stillpath import local, metrics, motion, path, warp
 
 SCALE = 1080 / H
 VARIANTS = {"Balanced": None,

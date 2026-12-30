@@ -21,7 +21,7 @@ import numpy as np
 
 import baselines
 import scenarios
-from video_stabilizer import media, metrics, motion, path
+from stillpath import media, metrics, motion, path
 
 W, H = 640, 360
 TO_1080P = motion.half_diagonal(1920, 1080)

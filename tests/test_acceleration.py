@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 from conftest import make_scene, write_clip
 
-from video_stabilizer import hardware, media, pipeline
-from video_stabilizer.pipeline import stabilize
-from video_stabilizer.threads import WriteBehind, read_ahead
-from video_stabilizer.warp import Warper, warp
+from stillpath import hardware, media, pipeline
+from stillpath.pipeline import stabilize
+from stillpath.threads import WriteBehind, read_ahead
+from stillpath.warp import Warper, warp
 
 MATRIX = np.array([[1.04, 0.02, -14.3], [-0.02, 1.04, -3.6], [0, 0, 1]])
 
@@ -49,7 +49,7 @@ def test_gpu_failure_falls_back_to_cpu(monkeypatch):
 
     def broken(*_):
         raise cv2.error("lost device")
-    monkeypatch.setattr("video_stabilizer.warp._warp_opencl", broken)
+    monkeypatch.setattr("stillpath.warp._warp_opencl", broken)
     got = w(nv12(), MATRIX)
     assert not w.opencl
     assert all(np.array_equal(a, b) for a, b in zip(got, warp(nv12(), MATRIX)))

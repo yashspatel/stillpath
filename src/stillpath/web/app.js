@@ -43,7 +43,7 @@ async function call(url, method = "GET", body) {
   let r;
   try {
     r = await fetch(url, {
-      method, headers: { "X-Video-Stabilizer": "1", ...(body && { "Content-Type": "application/json" }) },
+      method, headers: { "X-Stillpath": "1", ...(body && { "Content-Type": "application/json" }) },
       body: body && JSON.stringify(body),
     });
   } catch {
@@ -85,7 +85,7 @@ function open(file) {
 
   upload = new XMLHttpRequest();
   upload.open("POST", `/api/videos?name=${encodeURIComponent(file.name)}`);
-  upload.setRequestHeader("X-Video-Stabilizer", "1");
+  upload.setRequestHeader("X-Stillpath", "1");
   upload.upload.onprogress = (e) => mine === session && cover("Loading the video", e.loaded / e.total);
   const giveUp = (message) => {
     if (mine !== session) return;
@@ -504,7 +504,7 @@ addEventListener("keydown", (e) => {
   }
 });
 addEventListener("pagehide", () => {
-  if (video) fetch(api(), { method: "DELETE", headers: { "X-Video-Stabilizer": "1" }, keepalive: true });
+  if (video) fetch(api(), { method: "DELETE", headers: { "X-Stillpath": "1" }, keepalive: true });
 });
 new ResizeObserver(draw).observe($("charts"));
 changed();
