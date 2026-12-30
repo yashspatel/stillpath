@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Stabilizer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="">
+  <h1>Video Stabilizer</h1>
+  <p id="file-facts"></p>
+  <button id="change" class="quiet" hidden>Choose another video</button>
+</header>
+
+<main>
+  <p id="error" role="alert" hidden></p>
+
+  <label id="drop">
+    <input id="file" type="file" accept="video/*,.mkv,.avi,.mov,.m4v,.mp4">
+    <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58.0L8 41.0L16 82.4L24 50.9L32 40.6L40 85.9L48 153.2L56 138.3L64 134.0L72 67.4L80 106.8L88 76.4L96 65.2L104 58.8L112 72.5L120 153.4L128 142.4L136 140.0L144 139.3L152 75.7L160 88.8L168 121.7L176 132.4L184 144.4L192 146.6L200 71.7L208 120.7L216 126.9L224 112.1L232 83.8L240 109.9L248 77.9L256 148.2L264 142.1L272 116.6L280 97.5L288 143.8L296 118.3L304 140.5L312 137.5L320 113.5L328 107.0L336 119.2L344 108.1L352 91.2L360 100.3L368 130.4L376 85.3L384 85.8L392 117.8L400 99.0L408 112.0L416 108.3L424 101.7L432 132.2L440 94.5L448 104.0L456 94.7L464 112.2L472 97.3L480 100.1L488 114.1L496 98.0L504 105.7L512 116.2L520 89.8L528 88.5L536 93.2L544 107.4L552 102.5L560 92.3L568 94.0L576 90.1L584 95.6L592 86.8L600 98.6L608 101.1L616 100.8L624 96.3L632 98.4L640 85.1L648 88.1L656 94.7L664 91.7L672 87.6L680 91.0L688 87.8L696 88.1L704 84.7L712 83.8L720 84.2L728 83.0L736 83.1L744 83.1L752 82.1L760 81.6L768 81.1L776 80.7L784 80.2L792 79.8L800 79.4L808 79.0L816 78.7L824 78.4L832 78.1L840 77.9L848 77.7L856 77.5L864 77.3L872 77.2L880 77.1L888 77.0L896 77.0L904 77.0L912 77.0L920 77.1L928 77.2L936 77.3L944 77.5L952 77.7L960 77.9L968 78.1L976 78.4L984 78.7L992 79.0L1000 79.4L1008 79.8L1016 80.2L1024 80.7L1032 81.1L1040 81.6L1048 82.1L1056 82.7L1064 83.2L1072 83.8L1080 84.4L1088 85.0L1096 85.7L1104 86.3L1112 87.0L1120 87.7L1128 88.4L1136 89.1L1144 89.8L1152 90.5L1160 91.3L1168 92.0L1176 92.7L1184 93.5L1192 94.2L1200 95.0"/></svg>
+    <strong>Drop a shaky video here</strong>
+    <span class="button primary">Choose a video</span>
+    <span>MP4, MOV, MKV or AVI. It stays on this computer.</span>
+  </label>
+
+  <div id="work" hidden>
+    <section id="stage" aria-label="Preview">
+      <div id="pair">
+        <figure>
+          <figcaption>Original</figcaption>
+          <div class="screen"><video id="original" playsinline muted></video>
+            <p class="cover" id="original-cover" hidden></p></div>
+        </figure>
+        <figure>
+          <figcaption>Stabilized</figcaption>
+          <div class="screen"><video id="result" playsinline hidden></video>
+            <div class="cover" id="result-cover">
+              <p id="stage-text">Your stabilized video will appear here.</p>
+              <progress id="bar" max="1" hidden></progress>
+              <p id="detail" class="soft"></p>
+            </div></div>
+        </figure>
+      </div>
+      <div id="transport">
+        <button id="play" aria-label="Play">Play</button>
+        <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position">
+        <output id="clock">0:00 / 0:00</output>
+        <button id="mute" aria-pressed="false">Mute</button>
+      </div>
+    </section>
+
+    <div id="columns">
+      <form id="settings">
+        <div class="field">
+          <label for="strength">Smoothness</label><output id="strength-value">50</output>
+          <input id="strength" type="range" min="0" max="100" step="5" value="50">
+          <p class="soft">Higher also removes slower sway.</p>
+        </div>
+        <fieldset>
+          <legend>Speed or quality</legend>
+          <div class="segments">
+            <label><input type="radio" name="mode" value="fast"><span>Fast</span></label>
+            <label><input type="radio" name="mode" value="balanced" checked><span>Balanced</span></label>
+            <label><input type="radio" name="mode" value="quality"><span>Quality</span></label>
+          </div>
+          <p class="soft" id="mode-help"></p>
+        </fieldset>
+        <div class="field">
+          <label for="crop">Most to crop</label><output id="crop-value">20%</output>
+          <input id="crop" type="range" min="0" max="40" step="1" value="20">
+          <p class="soft">Used only as far as needed. Running needs about 30%.</p>
+        </div>
+        <label class="check"><input id="gpu" type="checkbox" checked> Use graphics hardware if it works</label>
+        <div class="actions">
+          <button id="go" class="primary">Stabilize</button>
+          <button id="cancel" type="button" hidden>Cancel</button>
+          <a id="download" class="button" hidden>Download</a>
+        </div>
+        <p id="stale" class="soft" hidden>Settings changed. Stabilize again to apply them.</p>
+      </form>
+
+      <section id="results" aria-label="Results" hidden>
+        <ul id="notes"></ul>
+        <dl id="stats"></dl>
+        <div id="chart-head">
+          <h2>Camera path</h2>
+          <p class="legend"><span><i class="key before"></i>Original</span>
+            <span><i class="key after"></i>Stabilized</span></p>
+        </div>
+        <div id="charts"></div>
+        <details><summary>Path as a table</summary><div id="table"></div></details>
+        <details><summary>More about this run</summary><dl id="more"></dl></details>
+        <p id="measure-line"><button id="measure" type="button">Check the finished file</button>
+          <span class="soft" id="measure-text">Tracks the saved video again to confirm how steady it is.</span></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
