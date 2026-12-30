@@ -1,89 +1,137 @@
+<div align="center">
+
+<img src="src/video_stabilizer/web/icon.svg" width="72" alt="">
+
 # Video Stabilizer
 
-Removes camera shake from your videos, on your own computer. It keeps the movements you meant to
-make, such as pans, tilts and walking around a subject.
+**Take the shake out of your videos, on your own computer.**<br>
+Free, offline, and no AI. It keeps the movements you meant to make.
+
+[![tests](https://github.com/yashspatel/video-stabilizer/actions/workflows/tests.yml/badge.svg)](https://github.com/yashspatel/video-stabilizer/actions/workflows/tests.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ff7d4d)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-ff7d4d)](LICENSE)
+
+[**Try the before/after on the project page**](https://yashspatel.github.io/video-stabilizer/) ·
+[Install](#install) · [Results](#results) · [The maths](docs/MATHS.md)
+
+</div>
 
 ![A shaky clip on the left, the stabilized result on the right](docs/images/before-after.gif)
 
-- **Offline.** Videos never leave your computer. Internet is needed only to install.
-- **No AI.** It uses geometry, optical flow and optimisation. There are no trained models.
-- **Nothing lost.** Resolution, frame rate, length and sound stay the same.
-- **Fast enough.** 1080p runs at about 38 frames per second on a 2020 laptop with Intel graphics.
-  A graphics card is used if it works and is never required.
+## Why you might need it
+
+- **You can't film it again.** The walk round a car, a child's first steps, the view from a boat. If the
+  moment was good and the camera wasn't, this fixes the camera.
+- **The clip is private.** Family videos, client work and unreleased products never leave your
+  computer. Internet is needed only to install.
+- **You moved on purpose.** Simple stabilizers drag behind a pan and then catch up. This one looks
+  at the whole clip first, so a steady pan, tilt or orbit passes through.
+- **You want everything else left alone.** Resolution, frame rate, length and sound stay the same.
+
+## What makes it better, and when it isn't
+
+| Instead of | Why use this | When the other is the better choice |
+|---|---|---|
+| **An online tool** | Nothing is uploaded. No account, no watermark | You are on a phone, or can't install programs |
+| **An AI tool** | It only moves, turns and gently bends what you filmed and never makes up pixels. An ordinary laptop is enough | You want missing edges painted in, not cropped |
+| **A video editor** | Free, does one job, and can be scripted for a whole folder | You already have one open and only need a quick fix |
+| **FFmpeg's `vidstab`** | Left 0.5 px of shake where `vidstab` left 1.8, on average over [generated clips](docs/EVALUATION.md). It has a preview and a crop limit | You want the smallest crop: 4.7% there, 6.6% here |
+| **Gyroflow** | Works on any video, with no sensor data | Your camera recorded its gyroscope: a real measurement beats an estimate |
 
 ## Install
 
-You need Python 3.10 or newer, and git. FFmpeg comes with it.
+You need [Python 3.10 or newer](https://www.python.org/downloads/) and
+[git](https://git-scm.com/downloads). Everything else, FFmpeg included, is fetched for you.
 
-```
+**Windows** (PowerShell)
+
+```powershell
 git clone https://github.com/yashspatel/video-stabilizer
 cd video-stabilizer
 python -m venv .venv
-```
-
-Then, on **Windows** (PowerShell):
-
-```powershell
 .venv\Scripts\python -m pip install .
 .venv\Scripts\video-stabilizer
 ```
 
-or on **macOS and Linux**:
+**macOS and Linux**
 
 ```sh
+git clone https://github.com/yashspatel/video-stabilizer
+cd video-stabilizer
+python3 -m venv .venv
 .venv/bin/python -m pip install .
 .venv/bin/video-stabilizer
 ```
 
-The last command opens the interface in your browser. Only your computer can reach it. Press
-Ctrl+C in the terminal to stop it; this also deletes its temporary copies of your videos.
+The last line opens the interface in your browser. To start it again later, run only that line from
+the same folder. Ctrl+C stops it and deletes its temporary copies of your videos.
+
+<details>
+<summary>No shaky video at hand?</summary>
+
+This draws the one shown above:
+
+```sh
+.venv/bin/python benchmarks/demo.py demo.mp4        # macOS and Linux
+.venv\Scripts\python benchmarks\demo.py demo.mp4    # Windows
+```
+</details>
+
+## Use it
+
+Drop in a video, press **Stabilize**, compare the two side by side, download. The page is served by
+your own computer, and only your computer can open it.
 
 ![The interface: both videos side by side, settings, statistics and the camera path](docs/images/interface.png)
 
-No shaky video at hand? `.venv/bin/python benchmarks/demo.py demo.mp4` draws one
-(`.venv\Scripts\python` on Windows).
-
-## Settings
-
-| Setting | What it does | Advice |
+| Setting | What it does | Start with |
 |---|---|---|
-| Smoothness | How slow a movement must be to be kept | 50 suits most videos |
-| Fast / Balanced / Quality | Speed against quality. Quality also corrects jello (rolling shutter), perspective and depth | Quality for walking, Balanced for running |
-| Most to crop | Steadying uncovers the edges, so the picture is enlarged to hide them. This is the limit; only what is needed is used | 20%, or about 30% for running |
+| **Smoothness** | How slow a movement must be to be kept | 50 |
+| **Fast, Balanced, Quality** | Speed against quality. Quality also corrects jello (rolling shutter), perspective and depth | Balanced. Try Quality for walking |
+| **Most to crop** | Steadying uncovers the edges, so the picture is enlarged to hide them. This is the limit; only what is needed is used | 20%, or 30% for running |
 
-## Command line
+### Command line
 
-```
-video-stabilizer walk.mp4
+```sh
+video-stabilizer walk.mp4                       # writes walk_stabilized.mp4 beside it
 video-stabilizer walk.mp4 -o steady.mp4 --mode quality --strength 70 --max-crop 25
-video-stabilizer walk.mp4 --report report.json
+video-stabilizer walk.mp4 --report report.json  # also measures how steady the result is
 ```
 
-The first line writes `walk_stabilized.mp4` next to the original. `--report` tracks the result
-again and saves how steady it is. `video-stabilizer --help` lists every option.
+The command is in `.venv/bin` (`.venv\Scripts` on Windows). `--help` lists every option. It reads
+and writes MP4, MOV, M4V, MKV and AVI.
 
-It reads and writes MP4, MOV, M4V, MKV and AVI. Other formats that FFmpeg can read also work, with one of
-these as the output.
+## Results
 
-## How well it works
+Ten real handheld clips, tracked again after stabilizing. More removed is better.
 
-| Measured shake removed | Balanced | Quality |
+| Shake removed | Balanced | Quality |
 |---|---|---|
-| 8 real walking clips, 20% crop limit | 76% | 78% |
-| 2 real running clips, 20% crop limit | 62% | 58% |
-| 2 real running clips, 30% crop limit | 85% | 80% |
+| Walking, 8 clips, 20% crop limit | 76% | **78%** |
+| Running, 2 clips, 20% crop limit | **62%** | 58% |
+| Running, 2 clips, 30% crop limit | **85%** | 80% |
 
-On generated clips, where the true camera path is known, it left less shake on average than FFmpeg's
-`vidstab`, but cropped more. [EVALUATION.md](docs/EVALUATION.md) has every figure, including the cases where
-it loses.
+| Frames per second | Fast | Balanced | Quality |
+|---|---|---|---|
+| 1080p | 44 | 38 | 12 |
+| 4K | 13 | 13 | not measured |
 
-| Speed, frames per second | 1080p | 4K |
-|---|---|---|
-| Fast | 44 | 13 |
-| Balanced | 38 | 13 |
-| Quality | 12 | not measured |
+Speeds are from an Intel i7-11390H laptop with Iris Xe graphics. [EVALUATION.md](docs/EVALUATION.md)
+has the method and every figure, including the cases where it loses.
 
-Intel i7-11390H laptop with Iris Xe graphics, 30 fps H.264 video.
+## How it works
+
+```mermaid
+flowchart LR
+    A[Shaky video] --> B["<b>Measure</b><br>follow 300 points,<br>find the camera's path"]
+    B --> C["<b>Plan</b><br>smoothest path inside<br>the crop limit"]
+    C --> D["<b>Draw</b><br>move each frame once,<br>copy the sound"]
+    D --> E[Steady video]
+```
+
+The plan is a single equation with one best answer, solved for the whole clip at once.
+[MATHS.md](docs/MATHS.md) explains every formula, and [ARCHITECTURE.md](docs/ARCHITECTURE.md) covers
+the design and the options that were rejected.
 
 ## Limits
 
@@ -91,31 +139,20 @@ Intel i7-11390H laptop with Iris Xe graphics, 30 fps H.264 video.
 - HDR and 10-bit video is saved with 8 bits, so it may look different. You are warned.
 - Without gyroscope data, rolling shutter and depth corrections are estimates.
 - A large object moving through the view can be mistaken for camera movement.
-- Of the hardware encoders, only Intel's has been tested. NVIDIA, AMD, Apple and VAAPI are
-  tried first with a short test, and the software encoder is used if they fail.
+- Of the hardware encoders, only Intel's has been tested. The others are tried with a short
+  test first, and the software encoder takes over if that fails.
 
-## How it works
+## Contributing
 
-1. **Measure.** Follow about 300 points from frame to frame and work out how the camera moved.
-2. **Plan.** Find the smoothest path that stays close to the real one and within the crop limit.
-3. **Draw.** Shift, turn and scale each frame onto that path, and copy the sound across.
-
-- [MATHS.md](docs/MATHS.md): the formulas, explained
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md): the design, and the options that were rejected
-- [EVALUATION.md](docs/EVALUATION.md): how it was tested, and the results
-
-## Development
-
-```
+```sh
 python -m pip install -e ".[dev]"
 python -m pytest -n auto
 ```
 
-The code is in `src/video_stabilizer`. `benchmarks/` holds the scripts behind the published figures.
-Reports from NVIDIA, AMD and Apple computers are especially welcome.
+Reports from NVIDIA, AMD and Apple computers are especially welcome, and so are clips it handles badly:
+[open an issue](https://github.com/yashspatel/video-stabilizer/issues).
 
 ## Licence
 
-[MIT](LICENSE). The bundled fonts have their own open licence (SIL OFL), stored next to them in
-`src/video_stabilizer/web/fonts`. FFmpeg is a separate program with its own licence and is not
-part of this repository.
+[MIT](LICENSE). The bundled fonts are under the SIL Open Font License, stored next to them. FFmpeg is a
+separate program with its own licence and is not part of this repository.

@@ -3,7 +3,7 @@
 Usage: python benchmarks/demo.py demo.mp4 [seconds]
 
 A drawn landscape in layers that move at different speeds, filmed by an unsteady hand while
-the camera moves slowly to the right.
+the camera moves slowly to the right and gently up and down.
 """
 import subprocess
 import sys
@@ -26,6 +26,17 @@ def hills(rng, width, base, height, roughness):
     return base - y
 
 
+def tree(picture, inside, x, y, size, colour):
+    """A fir: three tiers, lit from the left."""
+    for bottom, top, half in ((0, 1.1, 0.42), (0.55, 1.6, 0.33), (1.1, 2.1, 0.23)):
+        tip, foot = (x, y - top * size), y - bottom * size
+        for side, light in ((-half, 1.25), (half, 0.8)):
+            shape = np.array([tip, (x + side * size, foot), (x, foot + 0.08 * size)])
+            shape = np.round(shape * 16).astype(np.int32)  # sixteenths, for smooth edges
+            cv2.fillPoly(picture, [shape], (colour * light).tolist(), cv2.LINE_8, 4)
+            cv2.fillPoly(inside, [shape], 1, cv2.LINE_8, 4)
+
+
 def layers():
     """Pictures (with opacity) from far to near, and how fast each one moves."""
     rng = np.random.default_rng(7)
@@ -45,12 +56,11 @@ def layers():
         grain = sum(cv2.resize(rng.normal(0, 1, (h // s, w // s)), (w, h)) for s in (3, 9, 30))
         picture = np.array(colour, float) * (1 + 0.11 * grain[..., None])
         inside = (rows > ridge).astype(np.uint8)
-        for x in rng.integers(0, w, int(150 * speed)):  # trees
-            y, size = int(ridge[x] + rng.uniform(0, 90) * speed), int(rng.uniform(22, 60) * speed) + 6
-            shape = np.array([[x, y - 2 * size], [x - size // 2, y], [x + size // 2, y]])
-            tint = np.array(colour) * rng.uniform(0.45, 0.8)
-            cv2.fillPoly(picture, [shape], tint.tolist())
-            cv2.fillPoly(inside, [shape], 1)
+        trees = [(ridge[x] + rng.uniform(0, 1) ** 2 * 190 * speed, x)
+                 for x in rng.integers(0, w, int(330 * speed))]
+        for y, x in sorted(trees):  # far ones first, so near ones cover them
+            tree(picture, inside, x, y, rng.uniform(34, 62) * speed + 6,
+                 np.array(colour) * rng.uniform(0.5, 0.75))
         out.append((picture, cv2.GaussianBlur(inside.astype(float), (3, 3), 0), speed))
     return [(np.clip(p, 0, 255).astype(np.float32), a.astype(np.float32), s) for p, a, s in out]
 
@@ -64,6 +74,7 @@ def main() -> None:
     for k, size in enumerate((17, 21, 0.017)):  # sideways, up and down, tilt
         for hz in (1.3, 2.1, 3.4, 5.9):
             shake[k] += size / hz ** 0.5 * np.sin(2 * np.pi * (hz * t + rng.random()))
+    shake[1] += 42 * np.sin(2 * np.pi * 0.13 * t)  # slow, so this one is meant
     world = layers()
     p = subprocess.Popen(
         [ffmpeg_exe(), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s",

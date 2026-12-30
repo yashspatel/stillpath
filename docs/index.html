@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Stabilizer: steady video, made on your own computer</title>
+<meta name="description" content="A free, open source program that removes camera shake from your videos. It works offline, uses no AI, and keeps the movements you meant to make.">
+<meta property="og:title" content="Video Stabilizer">
+<meta property="og:description" content="Removes camera shake from your videos, on your own computer. Free, offline, no AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashspatel.github.io/video-stabilizer/">
+<meta property="og:image" content="https://yashspatel.github.io/video-stabilizer/site/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="site/icon.svg">
+<link rel="preload" href="site/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="site/icon.svg" alt="" width="34" height="34">Video Stabilizer</a>
+  <nav>
+    <a href="#why">Why</a>
+    <a href="#results">Results</a>
+    <a href="#install">Install</a>
+    <a class="pill" href="https://github.com/yashspatel/video-stabilizer">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Take the shake out of your video</h1>
+    <div class="pitch">
+      <p>A free program that steadies handheld footage on your own computer and keeps the movements you meant to make.</p>
+      <p class="actions"><a class="pill primary" href="#install">Install it</a></p>
+    </div>
+  </section>
+
+  <section class="demo" aria-label="Before and after">
+    <div class="compare" id="compare">
+      <video id="film" src="site/before-after.mp4" muted loop playsinline preload="auto"
+             aria-label="A shaky clip above, the same clip stabilized below"></video>
+      <canvas id="view" width="1120" height="630" hidden></canvas>
+      <div class="split" aria-hidden="true"><i></i></div>
+      <span class="tag left">Original</span><span class="tag right">Stabilized</span>
+      <input id="split" type="range" min="0" max="100" step="0.1" value="50" aria-label="Move between original and stabilized">
+    </div>
+    <div class="under">
+      <button id="play" class="pill" type="button">Play</button>
+      <div class="plot" id="sync"></div>
+    </div>
+    <p class="soft caption">Drag across the picture. The lines show the camera moving up and down:
+      <span class="nowrap"><i class="key before"></i>as filmed</span>
+      <span class="nowrap"><i class="key after"></i>stabilized</span>.
+      The scene is drawn by a script; the result is the program's own, at its default settings.</p>
+  </section>
+
+  <section class="why" id="why">
+    <h2>Why you might need it</h2>
+    <div class="reasons">
+      <p><strong>You can't film it again.</strong> The walk round the car, the first steps, the view from the boat. If the moment was good and the camera wasn't, this fixes the camera.</p>
+      <p><strong>Shake is tiring to watch.</strong> Steady footage is easier to follow on a big screen, and easier to cut together with other shots.</p>
+      <p><strong>The clip is nobody else's business.</strong> Family videos, client work and unreleased products never leave your computer.</p>
+      <p><strong>You moved on purpose.</strong> Simple stabilizers drag behind a pan, then catch up. This one sees the whole clip before it decides, so a steady pan or orbit passes through untouched.</p>
+    </div>
+  </section>
+
+  <section class="versus">
+    <h2>What makes it better, and when it isn't</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Instead of</th><th scope="col">Why use this</th><th scope="col">When the other is the better choice</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">An online tool</th><td>Nothing is uploaded. No account, no watermark, no waiting for a large file to go up and come back.</td><td>You are on a phone, or can't install programs.</td></tr>
+        <tr><th scope="row">An AI tool</th><td>It only moves, turns and gently bends the picture you filmed. It never makes up pixels, and an ordinary laptop is enough.</td><td>You want missing edges painted in, not cropped.</td></tr>
+        <tr><th scope="row">A video editor</th><td>Free, does one job, and can be scripted to process a whole folder.</td><td>You already have one open and only need a quick fix.</td></tr>
+        <tr><th scope="row">FFmpeg's vidstab</th><td>Left 0.5 px of shake where vidstab left 1.8, on average over our generated clips. It also has a preview and a crop limit.</td><td>You want the smallest crop: 4.7% there, 6.6% here.</td></tr>
+        <tr><th scope="row">Gyroflow</th><td>Works on any video, including old ones with no sensor data.</td><td>Your camera recorded its gyroscope. A real measurement beats an estimate.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="strength">
+    <div class="words">
+      <h2>You decide what counts as shake</h2>
+      <p>The camera above also sways slowly, on purpose. Move the slider and watch which movements survive.</p>
+      <label for="amount">Smoothness <output id="amount-value">50</output></label>
+      <input id="amount" type="range" min="0" max="100" step="10" value="50">
+      <p id="amount-text" class="soft" aria-live="polite"></p>
+    </div>
+    <div class="plot tall" id="choice"></div>
+  </section>
+
+  <section class="how">
+    <h2>No AI, just geometry</h2>
+    <ol>
+      <li><strong>Measure.</strong> It follows about 300 points from frame to frame. Points on passing people are outvoted, and what is left tells how the camera moved.</li>
+      <li><strong>Plan.</strong> It finds the smoothest camera path that stays near the real one and inside your crop limit. That is one equation with one best answer, solved for the whole clip.</li>
+      <li><strong>Draw.</strong> Each frame is moved onto that path once, so detail is kept. Sound, length, resolution and frame rate stay as they were.</li>
+    </ol>
+    <p><a href="https://github.com/yashspatel/video-stabilizer/blob/main/docs/MATHS.md">Every formula, explained</a></p>
+  </section>
+
+  <section class="app">
+    <h2>One window, in your browser</h2>
+    <p>Drop in a video, press Stabilize, compare, download. The page is served by your own computer and only your computer can open it.</p>
+    <img src="images/interface.png" width="1400" height="1010" loading="lazy" alt="The interface: original and stabilized videos side by side, with settings, statistics and the camera path below">
+  </section>
+
+  <section class="results" id="results">
+    <div class="words">
+      <h2>Measured on real footage</h2>
+      <p>Ten handheld clips from a public research set, tracked again after stabilizing. Bars show the shake that is left, in pixels at 1080p.</p>
+      <p class="legend"><span><i class="key before"></i>As filmed</span><span><i class="key after"></i>Stabilized</span></p>
+      <p>Over the eight walking clips, 76% of the shake is gone. <strong>Running is harder:</strong> the camera swings further than the default 20% crop can hide. Allow 30% and most of it goes too.</p>
+      <p><a href="https://github.com/yashspatel/video-stabilizer/blob/main/docs/EVALUATION.md">All figures, including where it loses</a></p>
+    </div>
+    <table id="bars">
+      <caption class="sr">Shake as filmed, then stabilized, in pixels</caption>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="limits">
+    <h2>What it can't do</h2>
+    <ul>
+      <li>Remove blur. If a frame was smeared by movement, it stays smeared.</li>
+      <li>Work for free. Hiding the moving edges costs some of the picture, up to the limit you set.</li>
+      <li>Keep HDR. The result has 8-bit colour, and you get a warning when that matters.</li>
+      <li>Always tell a large moving object from a moving camera.</li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install</h2>
+    <p>You need <a href="https://www.python.org/downloads/">Python 3.10 or newer</a> and <a href="https://git-scm.com/downloads">git</a>. Everything else is fetched for you.</p>
+    <div class="segments" role="group" aria-label="Your system">
+      <button type="button" data-os="windows" aria-pressed="true">Windows</button>
+      <button type="button" data-os="unix" aria-pressed="false">macOS and Linux</button>
+    </div>
+    <div class="code" data-for="windows"><pre><code>git clone https://github.com/yashspatel/video-stabilizer
+cd video-stabilizer
+python -m venv .venv
+.venv\Scripts\python -m pip install .
+.venv\Scripts\video-stabilizer</code></pre><button class="pill copy" type="button">Copy</button></div>
+    <div class="code" data-for="unix"><pre><code>git clone https://github.com/yashspatel/video-stabilizer
+cd video-stabilizer
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/video-stabilizer</code></pre><button class="pill copy" type="button">Copy</button></div>
+    <p>The last line opens the interface. To start it again later, run only that line from the same folder.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://github.com/yashspatel">Yash Patel</a>. Free to use and change under the <a href="https://github.com/yashspatel/video-stabilizer/blob/main/LICENSE">MIT licence</a>.</p>
+</footer>
+<script src="site/page.js"></script>
+</body>
+</html>
